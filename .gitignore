@@ -1,0 +1,39 @@
+.DS_Store
+._*
+
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.streamlit/secrets.toml
+
+# Local logs and LaTeX build artifacts.
+*.log
+*.aux
+*.out
+*.toc
+*.synctex.gz
+
+# Local/generated model caches.
+data/**/*_embeddings.npy
+data/**/*_metadata.jsonl
+data/**/*_embedding_manifest.json
+data/eldercare_embeddings.npy
+data/eldercare_metadata.jsonl
+data/embedding_manifest.json
+
+# Non-public source materials and raw/intermediate data.
+Material/
+data/raw/
+data/interviews/
+data/eldercare_comments.csv
+data/eldercare_comments.candidate.csv
+data/analysis/*_analyzed.csv
+data/analysis/*_excluded.csv
+*.docx

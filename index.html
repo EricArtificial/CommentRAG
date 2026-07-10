@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>养老服务 Agent</title>
+  <link rel="stylesheet" href="style.css?v=voice-zh-1" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="navbar-title-group">
+      <h1 class="gradient-text">ENA</h1>
+    </div>
+    <div class="navbar-actions">
+      <div class="status-pill"><span class="status-dot"></span><span id="dataStatus">Loading data</span></div>
+      <button class="icon-btn" id="resetBtn" type="button" aria-label="Reset chat" title="Reset chat">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="app-shell" aria-label="Eldercare needs workspace">
+      <aside class="panel">
+        <h3>Agent</h3>
+        <div class="mode-switcher" id="modeSwitcher" aria-label="Agent 功能切换"></div>
+        <div class="progress-card" aria-live="polite">
+          <span class="progress-dot" id="progressDot"></span>
+          <div>
+            <strong id="progressLabel">Ready</strong>
+            <span id="progressDetail">Waiting for a question</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="personaSelect">Analysis persona</label>
+          <div class="compact-select">
+            <select id="personaSelect"></select>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="modelSelect">Language model</label>
+          <div class="compact-select">
+            <select id="modelSelect"></select>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="control-label" for="voiceLangSelect">Voice recognition language</label>
+          <div class="compact-select">
+            <select id="voiceLangSelect">
+              <option value="zh-CN" selected>中文普通话</option>
+              <option value="en-US">English</option>
+              <option value="auto">Auto by typed text</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-row">
+            <label class="control-label" for="topK">Comments sent to AI</label>
+            <span class="range-value" id="topKValue">30</span>
+          </div>
+          <div class="modern-range">
+            <input id="topK" type="range" min="10" max="200" step="10" value="30" />
+            <div class="range-scale" aria-hidden="true">
+              <span>10</span>
+              <span>200</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sample-stack" id="sampleStack" aria-label="示例问题"></div>
+      </aside>
+
+      <div class="workspace">
+        <section class="card chat-card" aria-label="Chat">
+          <div class="chat-header">
+            <div class="chat-title">
+              <strong>Conversation</strong>
+            <span id="personaSummary">Balanced eldercare analysis persona</span>
+            </div>
+            <button class="secondary-btn" id="exportBtn" type="button">Export notes</button>
+          </div>
+
+          <div class="chat-messages" id="messages" aria-live="polite"></div>
+
+          <form class="composer" id="composer">
+            <textarea id="questionInput" rows="1" placeholder="询问养老需求…"></textarea>
+            <button class="mic-btn" id="micBtn" type="button" aria-label="Start voice input" title="Voice input">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 14.2c1.7 0 3-1.3 3-3V6.1c0-1.7-1.3-3-3-3s-3 1.3-3 3v5.1c0 1.7 1.3 3 3 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M18.4 10.8c0 3.5-2.5 6.1-6.4 6.1s-6.4-2.6-6.4-6.1M12 16.9V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </button>
+            <button class="send-btn" id="sendBtn" type="submit" aria-label="Send" disabled>
+              <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </form>
+          <div class="hint" id="hint"></div>
+        </section>
+      </div>
+
+      <section class="evidence-section">
+        <h3>Retrieved Evidence</h3>
+        <div class="evidence-grid" id="evidenceGrid">
+          <div class="empty-state">Ask a question to retrieve evidence.</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js?v=voice-zh-1"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+item_id,source,source_type,date,author_or_group,topic,text
+sample-001,demo_synthetic,interview,2026-06-01,older_adult_living_alone,home_safety,"I am worried about falling in the bathroom at night and not being able to call anyone quickly."
+sample-002,demo_synthetic,questionnaire,2026-06-01,family_caregiver,caregiver_burden,"My mother needs help with meals and medication reminders, but I cannot visit every day because of work."
+sample-003,demo_synthetic,service_note,2026-06-01,community_staff,meal_delivery,"Several older residents asked for affordable meal delivery and help carrying groceries upstairs."
+sample-004,demo_synthetic,interview,2026-06-01,独居老人,居家安全,"晚上起夜容易摔倒，希望卫生间有防滑扶手，也希望遇到紧急情况时能一键呼叫社区或家人。"

@@ -1,0 +1,10 @@
+item_id,source,source_type,date,author_or_group,topic,text
+demo-001,demo_synthetic,interview,2026-06-01,older_adult_living_alone,home_safety,"I am worried about falling in the bathroom at night and not being able to call anyone quickly."
+demo-002,demo_synthetic,questionnaire,2026-06-01,family_caregiver,caregiver_burden,"My mother needs help with meals and medication reminders, but I cannot visit every day because of work."
+demo-003,demo_synthetic,service_note,2026-06-01,community_staff,meal_delivery,"Several older residents asked for affordable meal delivery and help carrying groceries upstairs."
+demo-004,demo_synthetic,complaint,2026-06-01,older_adult,medical_access,"The clinic is far away, registration is difficult, and I need someone to explain medication instructions."
+demo-005,demo_synthetic,interview,2026-06-01,family_caregiver,respite_care,"Caregiving is exhausting. We need short-term respite care and trustworthy daytime supervision."
+demo-006,demo_synthetic,questionnaire,2026-06-01,low_income_household,affordability,"Paid home-care service is too expensive, so we need subsidy information and transparent pricing."
+demo-007,demo_synthetic,interview,2026-06-01,独居老人,居家安全,"晚上起夜容易摔倒，希望卫生间有防滑扶手，也希望遇到紧急情况时能一键呼叫社区或家人。"
+demo-008,demo_synthetic,questionnaire,2026-06-01,家庭照护者,照护负担,"子女白天上班，老人吃药、做饭和复诊都需要提醒，家属希望有可靠的上门巡访和喘息服务。"
+demo-009,demo_synthetic,service_note,2026-06-01,社区工作人员,助餐服务,"社区反馈部分高龄老人买菜做饭困难，最需要价格可承受的助餐、送餐和代购服务。"

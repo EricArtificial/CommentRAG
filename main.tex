@@ -1,0 +1,388 @@
+\documentclass[12pt,a4paper,UTF8,scheme=plain,fontset=none]{ctexart}
+
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,left=2.8cm,right=2.8cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+\setmainfont{Times New Roman}
+\setCJKmainfont[BoldFont=Songti SC Bold]{Songti SC}
+\setCJKsansfont[BoldFont=Heiti SC Medium]{Heiti SC}
+\setCJKmonofont{Songti SC}
+
+\definecolor{RuleGray}{HTML}{777777}
+\definecolor{SoftBlue}{HTML}{EDF4FF}
+\definecolor{SoftGreen}{HTML}{ECF8F3}
+\definecolor{SoftOrange}{HTML}{FFF4E6}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=black,
+  pdfauthor={项目组},
+  pdftitle={养老需求文本分析与养老需求智能体}
+}
+
+\setstretch{1.45}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlist{nosep,leftmargin=2.2em}
+\captionsetup{font=small,labelsep=quad,skip=6pt}
+\renewcommand{\contentsname}{目录}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+
+\ctexset{
+  section={
+    format=\Large\bfseries\sffamily\color{black},
+    number=\chinese{section},
+    name={,、},
+    aftername=\hspace{0.35em},
+    beforeskip=1.6ex plus .2ex,
+    afterskip=1.1ex
+  },
+  subsection={
+    format=\large\bfseries\sffamily,
+    number=\arabic{section}.\arabic{subsection},
+    beforeskip=1.3ex plus .2ex,
+    afterskip=.8ex
+  },
+  subsubsection={
+    format=\normalsize\bfseries,
+    number=\arabic{section}.\arabic{subsection}.\arabic{subsubsection},
+    beforeskip=1.0ex,
+    afterskip=.5ex
+  }
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 养老需求文本分析}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{15pt}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\tabnote}[1]{\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize\textbf{注：}#1\end{minipage}}
+
+\title{\bfseries 文本分析、竞品分析与需求分析智能体}
+\author{许陈旭}
+\date{2026年6月27日}
+
+\begin{document}
+
+\maketitle
+\footnotesize{
+
+我在整个项目中主要承担四个方面的工作。
+  
+第一，提出数据分析和智能体搭建的双产出方案，既能形成可复用的分析工具，也能形成可持续更新的市场洞察。
+
+\textbf{在项目方案设计的过程中，我考虑到预算、时间的限制，如果仅采用问卷方法必然会带有偏误，样本数量也无法达到要求；数据来源是需要核心注意的问题，除非借助在线数据平台，否则很难做到可追溯、可解释。于是我提出了把公开文本和线下访谈结合起来的分析思路，前者反应真实痛点，后者补充了用户信任和真实案例；并将其完整应用于实际项目中。}
+
+\textbf{根据市场调研比赛中的经验，如果要使用回归模型，就必须有足够的样本量支撑和可量化的指标，否则模型结果会不稳定、甚至不可靠。因此我建议团队把重点放在线下调研、决策路径、营销网络的构建上，以及积极推动与第二组的合作。}
+
+第二，\textbf{从零到一搭建一个低成本、可服用的养老需求分析智能体}，将文本分析结果转化为可检索证据、问答逻辑和行动建议，使报告结论能够被持续查询和复用。
+这是一个可快速部署、低成本运行、持续更新的智能市场调研与营销洞察平台，帮助企业从海量社交媒体评论、公开用户反馈、行业资讯和消费评价中及时捕捉市场需求变化。平台通过文本抓取、数据清洗、语义聚类、用户画像、主题识别与 RAG 智能体问答，将分散、非结构化的用户声音转化为可分析、可追溯、可复用的市场洞察，从而显著降低传统调研对问卷、访谈和人工报告的依赖。
+
+第三，组织并参与线下调研，拍摄记录访谈过程，制作了访谈过程部分的PPT并进行了汇报。第四，根据文本分析、竞品分析和访谈结果整理，撰写了报告的文本分析流程、养老需求分析结果、竞品分析结果、线下访谈结果与养老需求分析智能体搭建等章节。
+
+关于这门课的收获，我想从两个角度来谈谈最真实的想法。
+
+其实在选这门课之前，我曾经以为市场营销是一门空泛的学科。
+然而，当我真正参与到课程中时，我发现这门课真的很有意思（当然，这也离不开老师讲得好，哈哈），它其实是一门融合了非常多学科领域的学问；特别是在数字化时代，精准营销的背景下，其与数据科学、人工智能等领域紧密结合。
+这门课非常适合乐衷于观察现实、思考现象背后逻辑的人。
+也正因为如此，这门课应该是我和老师在课堂上互动最多的一门课。
+
+从另一个角度来看，所有学习的知识，未必会被直接应用到未来的工作中，但它确实会潜移默化地改变一个人的思维方式和认知模式。
+比如，我在课堂上学到的3C理论和STP理论，直接运用到了市场调研比赛中；在生活中，面对那些试图通过铺天盖地的营销传播抢占消费者心智的品牌，我逐渐学会了“去魅”。
+我不再轻易被品牌塑造的形象和宣传话术所左右，而是通过主动搜集信息、比较不同评价和进行独立调研，判断一款产品是否真正符合自己的需求。
+
+最后也想感慨一句：如果一个人认真对待自己正在做的每一件小事，哪怕一开始只是像抓住一根救命稻草，到最后会发现，自己抱住的已经是一棵参天大树。
+做学问何尝不是如此。并不是所有知识都能立刻体现出可量化的价值，但它们总会在某个时刻、某个场景、某个问题中，发挥出作用。
+“无心插柳”，柳已成荫。
+
+}
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{摘要}
+
+这一部分围绕两个产出展开：其一是基于公开文本和线下访谈的养老需求分析，其二是面向同一证据体系的养老需求分析智能体。分析样本共1,510条有效记录，其中应用商店评论\textbf{（用于构建“乐养宜家”竞品分析）}、政务互动、政务咨询、公开留言、公开问答、服务案例和线下访谈共同构成证据来源。样本中核心有效记录706条，占46.8\%；补充有效记录804条，占53.2\%。补充有效记录不等于无效记录，而是指文本与养老议题相关但信息密度较低，适合用于扩充相似案例和检索证据。
+
+文本分析显示，公开表达最集中的需求是业务办理与信息咨询、数字适老与线上服务、经济保障与费用负担、医疗健康与陪诊。高频主题共同指向一个服务瓶颈：用户不只需要具体服务，也需要清楚知道资格、流程、费用、报销、办理入口和失败后的人工兜底。线下访谈进一步说明，养老服务的转化并不只取决于产品名称或机构品牌，社区触点、真实案例、权益规则清楚、费用透明和具体使用场景更能推动咨询与信任。
+
+养老需求分析智能体承担证据转化功能。\textbf{系统先将有效文本治理为可检索证据，再通过向量索引完成语义检索，最后把相似样本、来源、主题和问题一起组织为证据包，生成可追溯的需求解释和服务建议。该智能体的核心价值在于把一次性统计报告转化为可反复提问、可查看证据、可输出行动建议的分析工具。}
+
+\section{数据与文本分析流程}
+
+\begin{table}[htbp]
+\centering
+\caption{有效样本来源类型}
+\label{tab:source-type}
+\begin{threeparttable}
+\begin{tabularx}{0.82\textwidth}{Y C{2.1cm} C{2.1cm}}
+\toprule
+来源类型 & 记录数 & 占比 \\
+\midrule
+应用商店评论（乐养宜家竞品分析） & 681 & 45.1\% \\
+政务互动 & 359 & 23.8\% \\
+政务咨询 & 242 & 16.0\% \\
+公开留言 & 97 & 6.4\% \\
+公开问答 & 47 & 3.1\% \\
+服务案例 & 46 & 3.0\% \\
+线下访谈 & 38 & 2.5\% \\
+\midrule
+合计 & 1,510 & 100.0\% \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item 注：占比以1,510条有效记录为分母，四舍五入后合计可能存在微小差异。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{样本来源与有效状态}
+
+有效样本来自七类渠道。应用商店评论占比最高，主要反映线上服务、认证、查询和使用中的阻断；政务互动、咨询、留言、问答和服务案例主要反映政策资格、补贴申请、养老机构、适老化改造、长护险、助餐和助医陪诊等需求；线下访谈补充用户对养老产品、社区服务、保险附加权益、真实案例和营销触达的理解过程。
+
+
+\subsection{文本治理与标签方法}
+
+文本分析按照五步完成。第一步统一文本格式，删除无关噪声，优先保留提问、诉求、评论正文和访谈回答。第二步进行有效性筛选，剔除文本过短、仅含笼统情绪、与养老服务缺乏明确关联或无法识别服务信号的记录。第三步进行多标签需求识别，每条记录可以同时归入业务办理、数字适老、医疗陪诊、费用负担、居家照料、社区服务、服务质量和家庭照护者支持等类别。第四步对应用商店评论进行正负反馈和功能痛点识别，用于形成面向“乐养宜家”的竞品分析。第五步结合线下访谈提炼服务信任、低关注人群触发和真实案例传播等可执行结论。
+
+多标签口径保留了养老服务需求的复合性。例如，线上认证失败同时涉及数字适老、业务办理和服务可及性；失能老人入住机构咨询同时涉及专业护理、经济负担和家庭照护者支持；社区养老服务评价同时涉及服务质量、生活协助和照护替代。该口径适合识别服务场景组合，而不把需求机械拆成单一事项。
+
+\section{养老需求分析结果}
+
+\subsection{需求主题分布}
+
+需求主题最集中的四类分别是业务办理与信息咨询、数字适老与线上服务、经济保障与费用负担、医疗健康与陪诊。业务办理与信息咨询涉及789条记录，占有效样本52.3\%；数字适老与线上服务涉及632条，占41.9\%；经济保障与费用负担涉及497条，占32.9\%；医疗健康与陪诊涉及334条，占22.1\%。这些主题共同说明，养老需求经常以``不知道能不能办''、``不知道如何办''、``线上办不成''、``费用和报销规则不清楚''的形式出现。
+
+\begin{table}[htbp]
+\centering
+\caption{养老服务需求主题分布}
+\label{tab:demand-categories}
+\begin{threeparttable}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{C{0.9cm} Y C{2.1cm} C{2.1cm}}
+\toprule
+排名 & 需求主题 & 涉及记录数 & 占有效样本 \\
+\midrule
+1 & 业务办理与信息咨询 & 789 & 52.3\% \\
+2 & 数字适老与线上服务 & 632 & 41.9\% \\
+3 & 经济保障与费用负担 & 497 & 32.9\% \\
+4 & 医疗健康与陪诊 & 334 & 22.1\% \\
+5 & 家庭照护者支持 & 161 & 10.7\% \\
+6 & 养老机构与社区服务 & 118 & 7.8\% \\
+7 & 服务质量与消费保障 & 114 & 7.5\% \\
+8 & 居家照料与生活协助 & 110 & 7.3\% \\
+9 & 专业护理与长期照护 & 54 & 3.6\% \\
+10 & 适老化改造与居家安全 & 52 & 3.4\% \\
+11 & 出行与行动支持 & 44 & 2.9\% \\
+12 & 精神慰藉与社会参与 & 37 & 2.5\% \\
+13 & 助餐与营养 & 35 & 2.3\% \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item 注：需求主题采用多标签口径，同一记录可同时涉及多个主题，因此各项占比之和超过100\%。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+业务办理与信息咨询的高频出现，说明养老服务的首要瓶颈往往不是服务完全缺失，而是资格解释、材料准备、办理入口、进度查询和跨部门衔接不够清楚。数字适老与线上服务排在第二位，说明线上认证、账号登录、资格查询、信息填报、页面理解和失败后的人工兜底是影响服务可及性的关键环节。经济保障与费用负担排在第三位，表明用户对补贴、报销、收费标准和长期照护成本高度敏感。医疗健康与陪诊排在第四位，说明就医陪同、健康咨询、慢病管理和报销解释已经成为家庭养老中的高频服务场景。
+
+\subsection{“乐养宜家”竞品分析}
+
+应用商店评论用于识别“乐养宜家”进入养老服务场景时可借鉴的竞品优势和必须规避的产品短板。样本包含681条养老、陪诊、社保医保、到家照护和居家服务相关应用评论。其中负向反馈498条，占73.1\%；正向反馈166条，占24.4\%；中性信息型反馈17条，占2.5\%。评分结构同样呈现两极化特征：一星评论446条，占65.5\%；五星评论153条，占22.5\%。这说明竞品体验中既存在明确可复制的便利功能，也存在集中、尖锐的使用阻断。
+
+\begin{table}[htbp]
+\centering
+\caption{应用商店评论反馈结构}
+\label{tab:competitor-feedback}
+\begin{threeparttable}
+\begin{tabularx}{0.72\textwidth}{Y C{2.1cm} C{2.1cm}}
+\toprule
+反馈类型 & 评论数 & 占应用评论 \\
+\midrule
+负向反馈 & 498 & 73.1\% \\
+正向反馈 & 166 & 24.4\% \\
+中性信息型反馈 & 17 & 2.5\% \\
+\midrule
+合计 & 681 & 100.0\% \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item 注：反馈类型依据评论语义识别，用于判断竞品体验中的优势功能和风险环节。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+竞品的主要优势集中在三类场景。第一，线上认证和业务办理一旦流程足够简单，就能显著降低老年人外出办理成本，用户会明确认可``足不出户''、``认证方便''、``提醒及时''等体验。第二，垂直陪诊类服务的正向反馈较集中，说明当服务边界清楚、任务单一、解决就医陪同问题时，用户更容易感知价值。第三，到家服务和居家服务的正向反馈通常来自省心、人员靠谱、响应及时和服务结果可见，这些因素可为“乐养宜家”的服务承诺提供参考。
+
+竞品的不足更集中，也更值得规避。第一，数字适老问题是最大痛点，负向评论中大量涉及人脸识别失败、登录密码异常、版本更新不一致、闪退、提示信息停留时间过短、页面流程复杂等问题。第二，费用、权益和服务边界不清会迅速损害信任，尤其是保险类、到家服务类和长期服务类产品，一旦用户认为收费、退费、服务内容或合同解释不透明，就会形成强烈负面评价。第三，线下服务质量不稳定会破坏平台信任，例如服务人员专业性不足、照护不细致、退款处理慢、售后响应弱等问题，会让用户把单次失败体验归因于整个平台。
+
+\begin{table}[htbp]
+\centering
+\caption{面向“乐养宜家”的竞品启示}
+\label{tab:competitor-implication}
+\begin{threeparttable}
+\footnotesize{
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{Y Y Y}
+\toprule
+竞品表现 & 对“乐养宜家”的启示 & 优先动作 \\
+\midrule
+线上认证、提醒和查询获得正向反馈 & 简化高频流程，降低老年用户独立操作难度 & 大字体、语音提示、亲属代办、人工兜底同步设计 \\
+陪诊和到家服务的价值容易被用户理解 & 先推出边界清楚、结果可见的单点服务 & 从陪诊预约、报销解释、居家安全检查切入 \\
+负向反馈集中在识别失败、登录失败和流程复杂 & 数字体验必须先通过适老化压力测试 & 缩短步骤，延长提示展示时间，失败后给出人工入口 \\
+收费、权益、退费和售后不清引发强烈不信任 & 服务规则要前置展示，避免用户后置发现成本 & 建立价格表、权益清单、退费规则和投诉反馈闭环 \\
+服务人员质量不稳定会损害平台整体信誉 & 平台必须管理线下履约标准 & 建立人员资质、服务记录、用户反馈和复核机制 \\
+\bottomrule
+\end{tabularx}
+}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item 注：本表将可比应用评论转化为“乐养宜家”的产品设计和服务运营动作。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+因此，“乐养宜家”的竞品策略不宜只强调服务项目数量，而应优先进行三项针对性优化：稳定易用的适老化入口、清晰透明的服务权益和可追溯的线下履约。前端体验上，应避免复杂注册、反复认证和失败提示不清；服务呈现上，应把价格、服务内容、人员资质、退费规则和反馈渠道放在用户决策前；运营上，应把真实案例、社区推荐和服务记录结合起来，让用户在咨询前就能判断服务是否可信。
+
+\section{线下访谈结果与养老需求分析智能体搭建}
+
+\subsection{线下访谈结果}
+
+线下访谈共形成38个有效片段。访谈材料更适合解释用户为什么信任、为什么暂不咨询、在什么情境下会被触发，而不是用于估计群体比例。片段主题中，医疗健康与陪诊涉及18条，适老化改造与居家安全涉及6条，养老机构与社区服务涉及4条，服务质量与消费保障涉及3条，经济保障与费用负担涉及2条，其余主题各涉及1条。访谈中的高频表达集中在陪诊、报销解释、社区照护、居家安全、真实案例、权益规则和低关注人群触发策略。
+
+\begin{table}[htbp]
+\centering
+\caption{线下访谈片段主题}
+\label{tab:interview-topics}
+\begin{threeparttable}
+\begin{tabularx}{0.82\textwidth}{Y C{2.1cm} C{2.1cm}}
+\toprule
+主题 & 片段数 & 占访谈片段 \\
+\midrule
+医疗健康与陪诊 & 18 & 47.4\% \\
+适老化改造与居家安全 & 6 & 15.8\% \\
+养老机构与社区服务 & 4 & 10.5\% \\
+服务质量与消费保障 & 3 & 7.9\% \\
+经济保障与费用负担 & 2 & 5.3\% \\
+其他主题 & 5 & 13.2\% \\
+\midrule
+合计 & 38 & 100.0\% \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}[flushleft]
+\footnotesize
+\item 注：访谈主题按片段主标签统计；访谈主要用于补充机制解释和行动建议。
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\textbf{结论一：信任入口应前移到社区和真实案例。} 访谈中，受访者反复提到社区、党群服务中心、清晰权益规则、服务流程和真实用户案例。对养老服务或保险附加权益而言，用户并不会因为机构名称本身就产生足够信任，真正能推动咨询的是可验证、可理解、可询问的具体信息。可执行做法是建立社区触点、真实案例库、权益清单和服务流程卡：社区触点负责建立初始信任，案例库负责展示真实使用情境，权益清单负责降低规则理解成本，流程卡负责说明预约、陪诊、报销解释、日间照护和售后反馈如何完成。
+
+\textbf{结论二：服务组合应聚焦``就近照护+医疗陪诊/报销解释+居家安全''。} 多位受访者对远期养老机构需求较弱，常见表达是父母身体尚可、子女照顾更好、养老机构暂时不需要。但他们对社区日间照护、陪诊、医保和报销规则、阿尔茨海默症风险、起夜、燃气、门锁等居家安全问题更敏感。可执行做法是优先设计社区可达、费用透明、医疗协助和居家安全评估的组合服务，而不是先推大而全的养老权益包。服务呈现应从具体场景切入，例如白天照护、工作日陪诊、报销材料解释、居家风险检查和突发情况联系。
+
+\textbf{结论三：对低关注群体采用场景触发策略。} 访谈中存在明显的低关注状态，包括父母身体还好、没到那个地步、遇到了才会咨询、暂时没有养老机构需求等。这类人群不是完全没有需求，而是还没有进入主动搜索阶段。可执行做法是在医院就诊、医保报销、父母异地居住、社区活动、居家安全检查等具体场景中提供轻量入口，例如风险自测、陪诊咨询、报销解释、日间照护体验和真实案例短内容。对这类用户，不宜直接推销长期养老服务，应先用低成本、高相关的场景工具建立感知，再把咨询入口嵌入实际问题。
+
+营销内容只适合作为辅助触达。访谈中，用户更接受科普、真实案例和实用演示，反感抽奖券、诱导转发和虚构剧情。养老服务传播应减少夸张承诺和泛娱乐化话术，重点呈现可验证服务过程、真实家庭场景、价格和权益边界。
+
+\subsection{养老需求分析智能体搭建}
+
+养老需求分析智能体围绕``数据治理--向量索引--语义检索--证据包--提示词约束--流式回答--前端呈现''形成闭环。离线阶段先对有效样本进行清洗、字段标准化、需求标签识别和元数据整理，再将文本编码为2,048维语义向量，并对向量进行归一化处理。系统保留文本、来源、主题、主体、情绪和向量版本信息，使后续检索能够同时返回相似文本和可解释证据。
+
+在线阶段，用户输入问题后，系统使用同一语义编码方式处理查询，并与证据库中的向量计算相似度：
+
+\[
+s(q,d_i)=\frac{q^\top d_i}{\lVert q\rVert_2\lVert d_i\rVert_2}.
+\]
+
+由于查询向量与文本向量均经过归一化，排序时可使用点积计算。系统按相似度返回证据，并将排名、分数、来源、主题、时间和清洗文本组织为证据包。证据包进入生成环节之前，会被压缩为结构化上下文，防止回答脱离样本材料。
+
+提示词约束承担三项功能。第一，限定回答只依据检索证据，不把无证据支持的推测写成事实。第二，要求回答围绕养老需求、服务痛点、用户主体和可执行建议组织，而不是泛泛总结。第三，当问题涉及多项需求、服务措施或触达策略时，要求以表格或分项方式输出，方便比较和执行。对于医疗、法律和金融相关问题，智能体只提供需求分析和服务信息整理，不提供诊断、治疗、法律意见或投资建议。
+
+\begin{figure}[htbp]
+  \centering
+  \resizebox{0.98\textwidth}{!}{%
+  \begin{tikzpicture}[
+    font=\sffamily,
+    node distance=1.15cm,
+    box/.style={
+      draw=gray!35,
+      fill=white,
+      rounded corners=3pt,
+      minimum width=3.25cm,
+      minimum height=1.25cm,
+      align=left,
+      inner sep=6pt,
+      font=\small\sffamily
+    },
+    layer/.style={draw=none, rounded corners=6pt, inner sep=8pt},
+    arrow/.style={-{Latex[length=2.2mm]}, line width=0.75pt, draw=gray!70},
+    bluearrow/.style={-{Latex[length=2.2mm]}, line width=0.8pt, draw=blue!60!black},
+    greenarrow/.style={-{Latex[length=2.2mm]}, line width=0.8pt, draw=teal!70!black},
+    orangearrow/.style={-{Latex[length=2.2mm]}, line width=0.8pt, draw=orange!75!black}
+  ]
+    \node[box] (raw) {\textbf{分析样本}\\公开文本\\政务材料\\线下访谈};
+    \node[box, right=of raw] (clean) {\textbf{文本治理}\\清洗筛选\\主题标签\\主体情绪};
+    \node[box, right=of clean] (embed) {\textbf{向量索引}\\语义编码\\归一化\\元数据};
+
+    \node[box, below=1.25cm of raw] (query) {\textbf{用户问题}\\需求咨询\\服务痛点\\触达策略};
+    \node[box, right=of query] (retrieve) {\textbf{语义检索}\\相似度排序\\证据返回\\来源保留};
+    \node[box, right=of retrieve] (prompt) {\textbf{证据包}\\相关文本\\主题主体\\分数来源};
+
+    \node[box, below=1.25cm of query] (answer) {\textbf{生成回答}\\提示约束\\表格呈现\\行动建议};
+    \node[box, right=of answer] (front) {\textbf{应用界面}\\问题输入\\证据展示\\回答展示};
+    \node[box, right=of front] (safe) {\textbf{安全边界}\\基于证据\\保留来源\\限制建议};
+
+    \begin{scope}[on background layer]
+      \node[layer, fill=SoftBlue, fit=(raw)(clean)(embed), label={[font=\small\bfseries\sffamily, text=blue!55!black, xshift=-4.5cm, yshift=-0.25cm]above:离线证据构建}] {};
+      \node[layer, fill=SoftGreen, fit=(query)(retrieve)(prompt), label={[font=\small\bfseries\sffamily, text=teal!60!black, xshift=-4.5cm, yshift=-0.25cm]above:在线检索组织}] {};
+      \node[layer, fill=SoftOrange, fit=(answer)(front)(safe), label={[font=\small\bfseries\sffamily, text=orange!70!black, xshift=-4.5cm, yshift=-0.25cm]above:生成与呈现}] {};
+    \end{scope}
+
+    \draw[bluearrow] (raw) -- node[above, font=\scriptsize] {治理} (clean);
+    \draw[bluearrow] (clean) -- node[above, font=\scriptsize] {编码} (embed);
+    \draw[greenarrow] (query) -- node[above, font=\scriptsize] {查询} (retrieve);
+    \draw[greenarrow] (retrieve) -- node[above, font=\scriptsize] {证据} (prompt);
+    \draw[greenarrow] (embed.south) to[out=-90,in=90] node[right, font=\scriptsize] {索引} (retrieve.north);
+    \draw[orangearrow] (prompt) -- node[right, font=\scriptsize] {上下文} (safe);
+    \draw[orangearrow] (safe) -- (front);
+    \draw[orangearrow] (front) -- (answer);
+    \draw[arrow, dashed] (query) -- node[left, font=\scriptsize] {输入} (answer);
+  \end{tikzpicture}%
+  }
+  \caption{养老需求分析智能体流程}
+  \label{fig:agent-flow}
+  \tabnote{离线阶段形成可检索证据；在线阶段完成问题检索、证据组织和约束生成；应用界面同时展示回答和证据，支持用户追溯结论来源。}
+\end{figure}
+
+\textbf{该智能体可以把前文分析结果转化为反复使用的问答能力。}例如，面对``哪些养老需求最集中''这类问题，系统返回主题分布和代表性证据；面对``如何触达暂时不关注养老服务的家庭''这类问题，系统检索访谈和公开文本中的低关注、场景触发和真实案例材料，输出社区触点、医院场景、报销解释、居家安全检查等行动建议；面对``数字适老问题如何改进''这类问题，系统返回认证失败、线上查询、人工兜底和流程说明相关证据。
+
+\end{document}
